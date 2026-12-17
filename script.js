@@ -321,8 +321,8 @@
   const PALETTES = {            // ground, middle, glow
     home: ['#240920', '#f85074', '#ff6fa6'],
     sound: ['#dd5567', '#fd8bba', '#ffd3f5'],
-    about: ['#dd45eb', '#fd8bfd', '#ffd3f5'],
-    contact: ['#0a0a0a', '#2b2440', '#71ffc4']
+    about: ['#f556c0', '#fa97fa', '#ffd3f5'],
+    contact: ['#0a0a0a', '#2b2440', '#f85074']
   };
   let target = PALETTES.home.map(rgb), pal = PALETTES.home.map(rgb), U, time = 12;
   function setPalette(name) {
