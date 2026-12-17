@@ -54,12 +54,6 @@ window.PROJECTS = [
     rows: [[[A + 'tyla.png', 3976, 2827]], [[A + 'badb.png', 3976, 2827], [A + 'dikke2.png', 3976, 2827]]]
   },
   {
-    slug: 'dr-fre', title: 'Dr. Fre', service: 'Branding / Print', tags: ['Branding'],
-    text: 'My own identity as a DJ and designer, from the logo to a résumé that comes as a CD with a booklet.',
-    cover: [A + 'blucd.png'],
-    rows: [[[A + 'blucd.png', 1920, 1080]], [[A + 'doc.png', 1059, 1063], [A + 'Asset 1@2x_optimized__optimized_.png', 231, 231]]]
-  },
-  {
     slug: 'renmans', title: 'Renmans', service: 'Motion / Newsletter', tags: ['Motion', 'Content'],
     text: 'Animated social ads and a weekly speciality newsletter for the butcher chain.',
     cover: [A + 'Il va faire chaud_BENL.mp4', A + 'STORY_Zonnige dagen_Test_02.mp4'],
@@ -119,12 +113,7 @@ window.PROJECTS = [
     cover: [A + 'Gijs.mp4'],
     rows: [[[A + 'Gijs.mp4', 1080, 1080]]]
   },
-  {
-    slug: 'photography', title: 'Photography', service: 'Personal', tags: [],
-    text: 'Photos, taken and found.',
-    cover: [A + 'roof.jpg', A + 'intr.jpg'],
-    rows: [[[A + 'roof.jpg', 1536, 2048], [A + 'intr.jpg', 1536, 2048], [A + 'papa.jpeg', 1440, 1440]]]
-  }
+  
 ];
 
 /* Tip: export the .wav files as .mp3 (320 kbps) and change the names here. */

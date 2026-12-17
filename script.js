@@ -178,7 +178,7 @@
   function onScroll() {
     scrolls[key] = scrollY;
     // black menu on light backgrounds, white menu on dark ones
-    nav.classList.toggle('light', view === 'work' || ((view === 'about' || view === 'sound') && scrollY < headEnd - 44));
+    nav.classList.toggle('light', (view === 'about' || view === 'sound') && scrollY < headEnd - 44);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('hashchange', route);
@@ -245,7 +245,6 @@
   function state(on) {
     playing = on;
     $('#p-toggle').textContent = on ? 'Pause' : 'Play';
-    $$('.disc').forEach(d => { d.classList.toggle('spin', on); d.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
     $('.hero-play').textContent = on ? 'Pause the music' : `Play ‘${tracks[Math.max(0, current)].title}’`;
     $$('.track').forEach(b => b.classList.toggle('on', +b.dataset.i === current));
   }
@@ -270,7 +269,6 @@
     audio.pause(); current = -1; state(false);
     player.hidden = true; document.body.classList.remove('playing-bar');
   });
-  $('.disc').addEventListener('click', toggle);
   $('.hero-play').addEventListener('click', toggle);
 
   /* ---------- the letters: an eight-band equalizer ---------- */
