@@ -71,11 +71,11 @@
   const allTiles = projects.map(p => ({ p, el: tile(p) }));
   all.append(...allTiles.map(t => t.el));
 
-  $('#layouts').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $$('button', e.currentTarget).forEach(x => x.setAttribute('aria-pressed', x === b));
-    all.dataset.layout = b.dataset.layout;
-    allTiles.forEach(({ p, el }) => b.dataset.layout === 'minimal' ? el.setAttribute('aria-label', p.title) : el.removeAttribute('aria-label'));
+  const layoutBtn = $('#layout-toggle');
+  layoutBtn.addEventListener('click', () => {
+    const toList = all.dataset.layout !== 'list';
+    all.dataset.layout = toList ? 'list' : 'thumbnail';
+    layoutBtn.textContent = toList ? 'Thumbnail' : 'List';
     peek.hidden = true;
   });
 
@@ -120,16 +120,17 @@
   function showWork(slug) {
     const i = projects.findIndex(p => p.slug === slug);
     if (i < 0) return false;
-    const p = projects[i], n = projects[(i + 1) % projects.length];
+    const p = projects[i], n = projects[(i + 1) % projects.length], prev = projects[(i - 1 + projects.length) % projects.length];
     const wrap = document.createElement('article');
     wrap.className = 'work';
     const text = document.createElement('div');
     text.className = 'work-text';
     text.innerHTML = `<h1>${esc(p.title)}</h1><span>${esc(p.service)}</span><p>${esc(p.text)}</p>`;
-    const next = document.createElement('a');
-    next.className = 'next'; next.href = '#work-' + n.slug;
-    next.innerHTML = `<span>Next project</span><b>${esc(n.title)}</b>`;
-    wrap.append(row(p.rows[0], p.title), text, ...p.rows.slice(1).map(r => row(r, p.title)), next);
+    const pager = document.createElement('nav');
+    pager.className = 'pager';
+    pager.setAttribute('aria-label', 'More projects');
+    pager.innerHTML = `<a class="prev" href="#work-${prev.slug}">Previous project</a><a class="next" href="#work-${n.slug}"><span>Next project</span><b>${esc(n.title)}</b></a>`;
+    wrap.append(row(p.rows[0], p.title), text, ...p.rows.slice(1).map(r => row(r, p.title)), pager);
     $('#view-work').replaceChildren(wrap);
     return p.title;
   }
@@ -318,10 +319,10 @@
   const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const PALETTES = {            // ground, middle, glow
-    home: ['#120a2e', '#5b2fd0', '#ff6fdc'],
-    sound: ['#ff8ae8', '#ff5fd8', '#ffd3f5'],
-    about: ['#d9d6ff', '#b9afff', '#ff8ae8'],
-    contact: ['#0a0a0a', '#2b2440', '#968cf5']
+    home: ['#240920', '#f85074', '#ff6fa6'],
+    sound: ['#dd5567', '#fd8bba', '#ffd3f5'],
+    about: ['#dd45eb', '#fd8bfd', '#ffd3f5'],
+    contact: ['#0a0a0a', '#2b2440', '#71ffc4']
   };
   let target = PALETTES.home.map(rgb), pal = PALETTES.home.map(rgb), U, time = 12;
   function setPalette(name) {
