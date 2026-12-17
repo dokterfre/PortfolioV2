@@ -172,15 +172,13 @@
     if (first !== true) $('main').focus({ preventScroll: true });
     clicked = false;
     onScroll();
-    nav.classList.remove('away');
     setPalette(name);
   }
   const measure = () => { headEnd = head ? head.offsetHeight : 0; };
   function onScroll() {
-    const y = Math.max(0, scrollY), was = scrolls[key] || 0;
-    if (Math.abs(y - was) > 4 || y < 80) nav.classList.toggle('away', y > was && y > 80);
-    scrolls[key] = y;
-    nav.classList.toggle('over', scrollY > headEnd - 44);
+    scrolls[key] = scrollY;
+    // black menu on light backgrounds, white menu on dark ones
+    nav.classList.toggle('light', view === 'work' || ((view === 'about' || view === 'sound') && scrollY < headEnd - 44));
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('hashchange', route);
