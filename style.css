@@ -51,7 +51,7 @@ main { display: block; outline: none; }
   color: var(--menu);
   pointer-events: none;
 }
-.nav.light { --menu: #000; --veil: 255 255 255; --v: .62; }   /* on light pages */
+.nav.light { --menu: #000; --veil: 255 255 255; --v: 0; }   /* on light pages */
 .nav::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(to bottom, rgb(var(--veil) / var(--v, .85)), rgb(var(--veil) / calc(var(--v, .85) * .78)) 45%, rgb(var(--veil) / calc(var(--v, .85) * .25)) 75%, rgb(var(--veil) / 0));
