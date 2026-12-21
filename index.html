@@ -10,7 +10,11 @@
 <meta property="og:image" content="https://fresteegmans.netlify.app/assets/frederic.jpg">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="assets/Asset 1@2x_optimized__optimized_.png">
-<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-view="home">
@@ -21,10 +25,10 @@
 <header class="nav">
   <a class="nav-logo" href="#home">Frederic<span> Steegmans</span></a>
   <nav aria-label="Main">
-    <a href="#projects">Projects</a>
-    <a href="#sound">Sound</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#projects">projects</a>
+    <a href="#sound">sound</a>
+    <a href="#about">about</a>
+    <a href="#contact">contact</a>
   </nav>
 </header>
 
@@ -40,6 +44,7 @@
       </div>
     </div>
     <div class="panel">
+      <h2 class="title">Design</h2>
       <div class="grid" id="home-grid"></div>
       <p class="more"><a class="link" href="#projects">View all projects</a></p>
       <h2 class="title">Sound</h2>
@@ -53,12 +58,9 @@
     <div class="panel flat">
       <h1 class="sr">Projects</h1>
       <div class="bar">
-        <div class="switch">
-  <button type="button" id="layout-toggle">List</button>
-        </div>
         <div class="switch" id="filters" role="group" aria-label="Filter"></div>
       </div>
-      <div class="grid" id="all-grid" data-layout="thumbnail"></div>
+      <div class="grid" id="all-grid" data-layout="list"></div>
       <footer class="foot"></footer>
     </div>
   </section>
@@ -78,37 +80,58 @@
 
   <!-- ABOUT -->
   <section class="view" id="view-about" hidden>
-    <div class="head ink"><h1>Frederic designs it, builds it and makes it sound right.</h1></div>
+    <div class="head ink"><h1>I'm a Digital Designer from Belgium. I make it look right, sound right and feel right.</h1></div>
     <div class="panel square">
-      <div class="intro">
-        <p class="lead">I make content for media, entertainment and music, and I’m looking for a new place to do it.</p>
+      <div class="about-grid">
+        <figure class="portrait-wrap">
+          <img class="portrait" data-src="assets/frederic.jpg" alt="Frederic smiling with his arms crossed, in front of a dark grey wall" width="2000" height="1334">
+        </figure>
+
         <div>
-          <p>As a digital designer I work across branding, design, marketing and frontend development. My love for music took me to audio engineering in Utrecht, and to DJing and producing on the side.</p>
-          <p>I also have a background in science, which I only use for fun facts and critical thinking. The rest of the time you’ll find me camping or doing something active.</p>
-          <p><a class="link" href="assets/pdf/CV - A4.pdf" target="_blank" rel="noopener">Open my résumé (PDF)</a></p>
+          <p class="lead">I make content for media, entertainment and music, and I’m looking for a new place to do it.</p>
+          <div class="about-text">
+            <p>As a digital designer I work across branding, design, marketing and frontend development. My love for music took me to audio engineering in Utrecht, and to DJing and producing on the side.</p>
+            <p>I also have a background in science, which I only use for fun facts and critical thinking. The rest of the time you’ll find me camping or doing something active.</p>
+          </div>
+          <p class="about-links">
+            <a class="btn" href="assets/pdf/CV - A4.pdf" target="_blank" rel="noopener">Open my résumé (PDF)</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </p>
+
+          <h2 class="sub">Experience</h2>
+          <ol class="timeline">
+            <li><time>2025–2026</time><div><b>Digital designer</b><span>NV Andersom, Hasselt</span></div></li>
+            <li><time>2024</time><div><b>Administrative assistant</b><span>Virga Jessecollege, Hasselt</span></div></li>
+            <li><time>2023–2024</time><div><b>Intern digital designer, frontend developer</b><span>VRT Sandbox, Brussels</span></div></li>
+            <li><time>2019–2024</time><div><b>Child supervisor</b><span>Stad Hasselt, Doe-fabriek</span></div></li>
+          </ol>
+
+          <h2 class="sub">Education</h2>
+          <ol class="timeline">
+            <li><time>2025–now</time><div><b>Audio Engineering</b><span>Sound Education, Utrecht</span></div></li>
+            <li><time>2022–2024</time><div><b>Digital Design</b><span>Hogeschool PXL, Hasselt</span></div></li>
+          </ol>
+
+          <h2 class="sub">Skills</h2>
+          <ul class="chips">
+            <li>Sound engineering</li><li>Mixing</li><li>Mastering</li><li>Mixing</li><li>Branding</li><li>Website development</li><li>Logo design</li><li>Video editing</li><li>Typography</li><li>Social media</li><li>Content creation</li><li>Frontend development</li><li>3D rendering</li><li>AI image and video</li>
+          </ul>
+
+          <h2 class="sub">Tools</h2>
+          <ul class="chips">
+            <li>After Effects</li><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Adobe XD</li><li>Figma</li><li>Blender</li><li>FL Studio</li><li>Ableton Live</li><li>Protools</li><li>Webflow</li><li>HTML, CSS, JavaScript</li><li>Vue</li><li>FL Studio</li><li>Midjourney</li><li>Google AI Studio</li>
+          </ul>
+
+          <h2 class="sub">Languages</h2>
+          <ul class="langs">
+            <!-- --n = number of filled dots, out of 5 -->
+            <li><b>Dutch</b><span class="dots" style="--n: 5" aria-hidden="true"></span><em>Native</em></li>
+            <li><b>English</b><span class="dots" style="--n: 4" aria-hidden="true"></span><em>Fluent</em></li>
+            <li><b>Spanish</b><span class="dots" style="--n: 3" aria-hidden="true"></span><em>Conversational</em></li>
+            <li><b>French</b><span class="dots" style="--n: 3" aria-hidden="true"></span><em>Conversational</em></li>
+            <li><b>German</b><span class="dots" style="--n: 1" aria-hidden="true"></span><em>Basic</em></li>
+          </ul>
         </div>
-      </div>
-      <img class="portrait" data-src="assets/frederic.jpg" alt="Frederic smiling with his arms crossed, in front of a dark grey wall" width="2000" height="1334">
-
-      <h2 class="title">Experience</h2>
-      <ul class="rows">
-        <li><b>Digital designer</b><span>NV Andersom, Hasselt</span><time>2025–2026</time></li>
-        <li><b>Administrative assistant</b><span>Virga Jessecollege, Hasselt</span><time>2024</time></li>
-        <li><b>Intern digital designer, frontend developer</b><span>VRT Sandbox, Brussels</span><time>2023–2024</time></li>
-        <li><b>Child supervisor</b><span>Stad Hasselt, Doe-fabriek</span><time>2019–2024</time></li>
-      </ul>
-
-      <h2 class="title">Education</h2>
-      <ul class="rows">
-        <li><b>Audio Engineering</b><span>Sound Education, Utrecht</span><time>2025–now</time></li>
-        <li><b>Digital Design</b><span>Hogeschool PXL, Hasselt</span><time>2022–2024</time></li>
-      </ul>
-
-      <div class="skills">
-        <div><h2>Skills</h2><p>Sound engineering<br>Mixing<br>Video editing<br>Typography<br>Social media<br>Content creation<br>Frontend development<br>3D rendering<br>AI image and video</p></div>
-        <div><h2>Design tools</h2><p>After Effects<br>Illustrator<br>Photoshop<br>InDesign<br>Adobe XD<br>Figma<br>Blender</p></div>
-        <div><h2>Code, audio, AI</h2><p>HTML, CSS, JavaScript<br>Vue<br>FL Studio<br>Midjourney<br>Google AI Studio</p></div>
-        <div><h2>Languages</h2><p>Dutch, native<br>English, fluent<br>Spanish, conversational<br>French, conversational<br>German, basic</p></div>
       </div>
       <footer class="foot"></footer>
     </div>
@@ -116,18 +139,20 @@
 
   <!-- CONTACT -->
   <section class="view" id="view-contact" hidden>
-    <div class="head tall"></div>
-    <div class="panel square contact">
-      <h1 class="sr">Contact</h1>
-      <a class="mail" href="mailto:fredericsteegmans@gmail.com">fredericsteegmans<wbr>@gmail.com</a>
-      <p><button class="link" type="button" id="copy">Copy email address</button></p>
-      <p class="socials">
-        <a class="link" href="https://www.linkedin.com/in/frederic-steegmans-0844b529b/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="link" href="https://www.instagram.com/dr.fre__/" target="_blank" rel="noopener">Instagram</a>
-        <a class="link" href="assets/pdf/CV - A4.pdf" target="_blank" rel="noopener">Résumé</a>
-      </p>
-      <footer class="foot"></footer>
+    <div class="head contact-hero">
+      <div>
+        <h1 class="sr">Contact</h1>
+        <p class="status"><i aria-hidden="true"></i>Open to new opportunities</p>
+        <a class="mail" href="mailto:fredericsteegmans@gmail.com">fredericsteegmans<wbr>@gmail.com</a>
+        <p class="contact-actions"><button class="btn" type="button" id="copy">Copy email address</button></p>
+      </div>
+      <ul class="contact-list">
+        <li><a href="https://www.linkedin.com/in/frederic-steegmans-0844b529b/" target="_blank" rel="noopener"><b>LinkedIn</b><span>Frederic Steegmans</span></a></li>
+        <li><a href="https://www.instagram.com/dr.fre__/" target="_blank" rel="noopener"><b>Instagram</b><span>@dr.fre__</span></a></li>
+        <li><a href="assets/pdf/CV - A4.pdf" target="_blank" rel="noopener"><b>Résumé</b><span>PDF</span></a></li>
+      </ul>
     </div>
+    <footer class="foot"></footer>
   </section>
 </main>
 

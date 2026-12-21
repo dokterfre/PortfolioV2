@@ -71,14 +71,6 @@
   const allTiles = projects.map(p => ({ p, el: tile(p) }));
   all.append(...allTiles.map(t => t.el));
 
-  const layoutBtn = $('#layout-toggle');
-  layoutBtn.addEventListener('click', () => {
-    const toList = all.dataset.layout !== 'list';
-    all.dataset.layout = toList ? 'list' : 'thumbnail';
-    layoutBtn.textContent = toList ? 'Thumbnail' : 'List';
-    peek.hidden = true;
-  });
-
   const tags = ['All', ...new Set(projects.flatMap(p => p.tags))];
   $('#filters').innerHTML = tags.map((t, i) => `<button type="button" aria-pressed="${!i}">${t}</button>`).join('');
   $('#filters').addEventListener('click', e => {
@@ -87,17 +79,37 @@
     allTiles.forEach(({ p, el }) => { el.hidden = b.textContent !== 'All' && !p.tags.includes(b.textContent); });
   });
 
-  // list layout: the image follows the cursor
+  // project list: the image floats after the cursor and tilts with its speed
   const peek = $('.peek');
+  let px = 0, py = 0, tx = 0, ty = 0, vx = 0, shown = false, hideTimer = 0;
   all.addEventListener('pointermove', e => {
     const t = e.target.closest('.tile');
-    if (all.dataset.layout !== 'list' || e.pointerType === 'touch' || !t || !t.peek) { peek.hidden = true; return; }
+    if (e.pointerType === 'touch' || !t || !t.peek) { hidePeek(); return; }
     if (peek.dataset.for !== t.peek) { peek.dataset.for = t.peek; setImg(peek, t.peek, 900); }
-    peek.hidden = false;
-    const w = peek.offsetWidth, h = peek.offsetHeight;
-    peek.style.transform = `translate(${clamp(e.clientX + 24, 0, innerWidth - w - 20)}px, ${clamp(e.clientY - h / 2, 10, innerHeight - h - 10)}px)`;
+    tx = e.clientX; ty = e.clientY;
+    if (shown) return;
+    clearTimeout(hideTimer);
+    if (peek.hidden) { px = tx; py = ty; vx = 0; }
+    shown = true; peek.hidden = false;
+    requestAnimationFrame(() => peek.classList.add('on'));
+    requestAnimationFrame(follow);
   });
-  all.addEventListener('pointerleave', () => { peek.hidden = true; });
+  all.addEventListener('pointerleave', hidePeek);
+  function follow() {
+    if (!shown) return;
+    const k = calm ? 1 : .16, dx = (tx - px) * k;
+    px += dx; py += (ty - py) * k;
+    vx += (dx - vx) * .2;
+    const w = peek.offsetWidth, h = peek.offsetHeight;
+    const x = clamp(px + 28, 10, innerWidth - w - 10), y = clamp(py - h / 2, 10, innerHeight - h - 10);
+    peek.style.transform = `translate(${x}px, ${y}px) rotate(${calm ? 0 : clamp(vx * .4, -8, 8)}deg)`;
+    requestAnimationFrame(follow);
+  }
+  function hidePeek() {
+    if (!shown) return;
+    shown = false; peek.classList.remove('on');
+    hideTimer = setTimeout(() => { if (!shown) peek.hidden = true; }, 300);
+  }
 
   /* ---------- one project ---------- */
   function row(items, title) {
@@ -166,7 +178,7 @@
     $$('.nav nav a').forEach(a => a.hash === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     document.title = (title || { home: '', projects: 'Projects', sound: 'Sound', about: 'About', contact: 'Contact' }[name]) ;
     document.title = document.title ? document.title + ' – Frederic Steegmans' : 'Frederic Steegmans';
-    peek.hidden = true;
+    hidePeek();
     key = hash || 'home';
     measure();
     scrollTo(0, clicked || first === true ? 0 : scrolls[key] || 0);
@@ -174,24 +186,61 @@
     clicked = false;
     onScroll();
     setPalette(name);
+    fitMarks();
   }
   const measure = () => { headEnd = head ? head.offsetHeight : 0; };
   function onScroll() {
     scrolls[key] = scrollY;
-    // black menu on light backgrounds, white menu on dark ones
-    nav.classList.toggle('light', (view === 'about' || view === 'sound') && scrollY < headEnd - 44);
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('hashchange', route);
 
+  /* ---------- footer: the same on every page, edit it here ---------- */
+  const MAIL = 'fredericsteegmans@gmail.com';
   $$('.foot').forEach(f => {
-    f.innerHTML = `<div class="foot-in"><a class="foot-mark" href="#home">Frederic</a><div class="foot-line"><span>Sound, design and code</span><span>© ${new Date().getFullYear()} Frederic Steegmans</span></div></div>`;
+    f.innerHTML = `
+      <div class="foot-top">
+        <p class="foot-say">Thank you for visiting my portfolio!</p>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="foot-cols">
+        <nav aria-label="Footer">
+          <h2>Pages</h2>
+          <a href="#home">Home</a><a href="#projects">Projects</a><a href="#sound">Sound</a><a href="#about">About</a><a href="#contact">Contact</a>
+        </nav>
+        <div>
+          <h2>Elsewhere</h2>
+          <a href="https://www.linkedin.com/in/frederic-steegmans-0844b529b/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/dr.fre__/" target="_blank" rel="noopener">Instagram</a>
+          <a href="assets/pdf/CV - A4.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:${MAIL}">${MAIL.replace('@', '<wbr>@')}</a>
+        </div>
+        <button type="button" class="to-top">Back to top</button>
+      </div>
+      <div class="foot-line"><span>© ${new Date().getFullYear()} Frederic Steegmans</span><span>Sound, design and code</span></div>`;
   });
+  $$('.to-top').forEach(b => b.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    $('main').focus({ preventScroll: true });
+  }));
+
+  // the big name in the footer always fills the full width
+  function fitMarks() {
+    $$('.foot-mark').forEach(m => {
+      if (!m.offsetParent) return;
+      m.style.fontSize = '100px';
+      const w = m.firstChild.getBoundingClientRect().width;
+      if (w) m.style.fontSize = (m.clientWidth / w * 100 * .99) + 'px';
+    });
+  }
 
   const copy = $('#copy');
   copy.addEventListener('click', async () => {
     let ok = true;
-    try { await navigator.clipboard.writeText('fredericsteegmans@gmail.com'); } catch { ok = false; }
+    try { await navigator.clipboard.writeText(MAIL); } catch { ok = false; }
     copy.textContent = ok ? 'Email address copied' : 'Select the address above to copy it';
     setTimeout(() => { copy.textContent = 'Copy email address'; }, 2500);
   });
@@ -378,6 +427,7 @@
     canvas.width = innerWidth; canvas.height = innerHeight;
     if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); draw(0); }
     measure();
+    fitMarks();
   }
   addEventListener('resize', size);
 
@@ -394,5 +444,6 @@
 
   route(true);
   size();
+  document.fonts.ready.then(() => { fitMarks(); measure(); });
   if (!calm) document.fonts.ready.then(() => { born = last = performance.now(); requestAnimationFrame(frame); });
 })();

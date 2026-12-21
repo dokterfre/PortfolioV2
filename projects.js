@@ -30,12 +30,6 @@ window.PROJECTS = [
     ]
   },
   {
-    slug: 'main-stage', title: 'Main Stage', service: 'Poster design', tags: ['Content'], home: true,
-    text: 'Line-up posters for Zara Larsson and Tyler, the Creator. Each act gets its own lettering and its own way of breaking out of the frame.',
-    cover: [A + 'zara.png', A + 'tyl.png'],
-    rows: [[[A + 'zara.png', 1729, 2162], [A + 'tyl.png', 1729, 2162]]]
-  },
-  {
     slug: 'celibrilife', title: 'Celibrilife', service: 'Branding / Web / Packaging', tags: ['Branding', 'Digital'], home: true,
     text: 'Identity, website, app and packaging for a brand that makes it easier to talk about the end of life.',
     cover: [A + 'celebri2.jpg'],
@@ -49,9 +43,9 @@ window.PROJECTS = [
   },
   {
     slug: 'artist-stories', title: 'Artist Stories', service: 'Web design / Editorial', tags: ['Digital', 'Content'], home: true,
-    text: 'Opening screens for long reads about Tyla, Bad Bunny and Dikke. Three artists, three layouts.',
+    text: 'Opening screens for long reads about artists. Different artists, different layouts.',
     cover: [A + 'tyla.png'],
-    rows: [[[A + 'tyla.png', 3976, 2827]], [[A + 'badb.png', 3976, 2827], [A + 'dikke2.png', 3976, 2827]]]
+    rows: [[[A + 'tyla.png', 3976, 2827]], [[A + 'badb.png', 3976, 2827], [A + 'dikke2.png', 3976, 2827]], [[A + 'zara.png', 1729, 2162], [A + 'tyl.png', 1729, 2162]]]
   },
   {
     slug: 'renmans', title: 'Renmans', service: 'Motion / Newsletter', tags: ['Motion', 'Content'],
@@ -66,7 +60,7 @@ window.PROJECTS = [
     rows: [[[A + 'stylo1.png', 1318, 736]], [[A + 'stylo3.png', 1459, 1173]]]
   },
   {
-    slug: 'tiny-house', title: 'Tiny House', service: 'Branding / Packaging', tags: ['Branding', 'Content'],
+    slug: 'tiny-house', title: 'Tiny House', service: 'Branding / Packaging', tags: ['Branding', 'Content'], home: true,
     text: 'Logo, starter kit packaging, outdoor and online ads for an ecological way of living.',
     cover: [A + 'p4.png'],
     rows: [[[A + 'p4.png', 1728, 1240]], [[A + 'tinyhouse5.png', 1212, 1021], [A + 'tinyhouse7.png', 685, 771], [A + 'tinyhouse9.png', 1536, 1256]]]
@@ -85,13 +79,13 @@ window.PROJECTS = [
   },
   {
     slug: 'matekes', title: 'Vooruit ‘Matekes’', service: 'Social campaign', tags: ['Content'],
-    text: 'Campaign posts for De Warmste Week, about children and young people without a home.',
+    text: 'Campaign posts for De Warmste Week, about children and young people without a home for Vooruit.',
     cover: [A + 'Instagrampostvoor1.png', A + 'Instagrampostvoor3.png'],
     rows: [[[A + 'Instagrampostvoor1.png', 1080, 1350], [A + 'Instagrampostvoor2.png', 1080, 1350], [A + 'Instagrampostvoor3.png', 1080, 1350]]]
   },
   {
     slug: 'duivel-stube', title: 'Duivel Stube', service: 'Event artwork', tags: ['Branding'],
-    text: 'Event artwork for a night on 31 October.',
+    text: 'Event artwork for a Halloween event.',
     cover: [A + 'duivel.png'],
     rows: [[[A + 'duivel.png', 1152, 598]]]
   },
@@ -103,7 +97,7 @@ window.PROJECTS = [
   },
   {
     slug: 'kronolith', title: 'Kronolith', service: 'Product concept', tags: ['Branding'],
-    text: 'A wall-mounted digital clock with one control: the rim. First drafts were made in Midjourney.',
+    text: 'A wall-mounted digital clock with one control: the rim.',
     cover: [A + 'krono.png'],
     rows: [[[A + 'krono.png', 1582, 883]]]
   },
