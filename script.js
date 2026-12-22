@@ -369,8 +369,8 @@
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const PALETTES = {            // ground, middle, glow
     home: ['#240920', '#f85074', '#ff6fa6'],
-    sound: ['#dd5567', '#fd8bba', '#ffd3f5'],
-    about: ['#f556c0', '#fa97fa', '#ffd3f5'],
+    sound: ['#dd5567', '#fd8bba', '#fda9cc'],
+    about: ['#f556a6', '#fa97c5', '#dd94cc'],
     contact: ['#0a0a0a', '#2b2440', '#f85074']
   };
   let target = PALETTES.home.map(rgb), pal = PALETTES.home.map(rgb), U, time = 12;
@@ -379,6 +379,8 @@
     target = PALETTES[name].map(rgb);
     if (calm || time === 12) { pal = target.map(c => [...c]); requestAnimationFrame(() => draw(0)); }
   }
+  // grain: lower number = smoother. First number = phone, second = computer.
+  const GRAIN = innerWidth < 700 ? .07 : .12;
   if (gl) {
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram();
@@ -400,7 +402,7 @@
         float up = smoothstep(.12, 1., uv.y);                 // keeps the area behind the text calm
         vec3 col = mix(a, b, smoothstep(.15, .85, n) * (.35 + .65 * up));
         col = mix(col, c, smoothstep(.42, .98, m) * (up + low * .5) * (1. - .6 * dim * smoothstep(.8, 1., uv.y)));
-        col += (hash(gl_FragCoord.xy + fract(t) * 61.) - .5) * .2;
+        col += (hash(gl_FragCoord.xy + fract(t) * 61.) - .5) * ${GRAIN.toFixed(3)};
         gl_FragColor = vec4(col, 1.);
       }`));
     gl.linkProgram(pr); gl.useProgram(pr);
@@ -424,7 +426,9 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function size() {
-    canvas.width = innerWidth; canvas.height = innerHeight;
+    // draw at the screen's real sharpness (max 2x), so the grain stays fine on phones
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr); canvas.height = Math.round(innerHeight * dpr);
     if (gl) { gl.viewport(0, 0, canvas.width, canvas.height); draw(0); }
     measure();
     fitMarks();
