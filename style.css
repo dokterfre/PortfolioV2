@@ -187,7 +187,7 @@ main { display: block; outline: none; }
 /* ---------- about ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(24px, 4vw, 72px); align-items: start; padding-top: 20px; }
 .portrait-wrap { position: sticky; top: 90px; }
-.portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; }
+.portrait { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 39% 30%; border-radius: 18px; }
 .lead { font: 500 clamp(28px, 2.9vw, 44px)/1.1 var(--display); letter-spacing: -.02em; max-width: 16em; }
 .about-text { margin-top: 32px; max-width: 58ch; }
 .about-text p { line-height: 1.7; margin-bottom: 1.2em; }
@@ -261,7 +261,7 @@ main { display: block; outline: none; }
   .track { grid-template-columns: 84px minmax(0, 1fr) auto; }
   .track small { display: none; }
   .about-grid { grid-template-columns: 1fr; }
-  .portrait-wrap { position: static; max-width: 520px; }
+  .portrait-wrap { position: static; max-width: 520px; margin-inline: auto; }
   .contact-hero { grid-template-columns: 1fr; align-content: end; }
   .foot-cols { grid-template-columns: 1fr 1fr; }
 }
