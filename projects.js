@@ -137,5 +137,5 @@ window.TRACKS = [
   { title: 'Skit 2 - Radio Smaf', role: 'Radio', text: 'A skit for a beer commercial for Radio SMAF.', time: '0:53', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl2.wav' },
   { title: 'Skit 3 - Radio Smaf', role: 'Radio', text: 'A skit for the police.', time: '0:50', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl3.wav' },
   { title: 'Skit 4 - Radio Smaf', role: 'Radio', text: 'A skit for Radio SMAF about alcohol consumption.', time: '0:44', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl1.wav' },
-  { title: 'WONKS', role: 'Production', text: 'A Mac Miller inspired melody I creates.', time: '1:54', cover: A + 'DrFre-share.jpg', src: A + 'audio/WONKSdef.mp3' }
+  { title: 'WONKS', role: 'Production', text: 'A Mac Miller inspired melody I created.', time: '1:54', cover: A + 'DrFre-share.jpg', src: A + 'audio/WONKSdef.mp3' }
 ];
