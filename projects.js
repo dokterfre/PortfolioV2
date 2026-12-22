@@ -128,6 +128,7 @@ window.PROJECTS = [
 window.TRACKS = [
   { title: 'Five for the Wives', role: 'Recording / Mix / Master', text: 'Recorded with the band at Trypoul studio, then mixed and mastered.', time: '5:13', cover: A + 'elene.png', src: A + 'audio/FiveForTheWivesFredericSteegmans.wav' },
   { title: 'The Less I Know the Better (remix)', role: 'Production', text: 'A remix to try out electronic production techniques.', time: '4:08', cover: A + 'Trypoul.png', src: A + 'audio/FredericSteegmansEMPOpdrachtV1.wav' },
+  { title: 'Guess (remix)', role: 'Production', text: 'A remix I use for my DJ sets.', time: '6:10', cover: A + 'DrFre-share.jpg', src: A + 'audio/Guess.wav' },
   { title: 'Hiphop Mix', role: 'Production / Mix', text: 'Beats and flows, mixed for energy.', time: '3:24', cover: A + 'asbak.png', src: A + 'audio/FredericSteegmansHiphop.wav' },
   { title: 'Shella Verse Mashup', role: 'DJ edit', text: 'A mashup I made for my DJ sets.', time: '3:24', cover: A + 'gradje.png', src: A + 'audio/Reload that.wav' },
   { title: 'Sevn Alias – Kifesh Mashup', role: 'DJ edit', text: 'A mashup I use in my DJ sets.', time: '5:41', cover: A + 'frr.png', src: A + 'audio/Hoezo.wav' },
@@ -135,5 +136,6 @@ window.TRACKS = [
   { title: 'Skit 1 - Radio Smaf', role: 'Radio', text: 'A skit about medicine for Radio SMAF.', time: '0:38', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl4.wav' },
   { title: 'Skit 2 - Radio Smaf', role: 'Radio', text: 'A skit for a beer commercial for Radio SMAF.', time: '0:53', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl2.wav' },
   { title: 'Skit 3 - Radio Smaf', role: 'Radio', text: 'A skit for the police.', time: '0:50', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl3.wav' },
-  { title: 'Skit 4 - Radio Smaf', role: 'Radio', text: 'A skit for Radio SMAF about alcohol consumption.', time: '0:44', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl1.wav' }
+  { title: 'Skit 4 - Radio Smaf', role: 'Radio', text: 'A skit for Radio SMAF about alcohol consumption.', time: '0:44', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl1.wav' },
+  { title: 'WONKS', role: 'Production', text: 'A Mac Miller inspired melody I creates.', time: '1:54', cover: A + 'DrFre-share.jpg', src: A + 'audio/WONKSdef.mp3' }
 ];
