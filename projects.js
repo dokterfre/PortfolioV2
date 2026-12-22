@@ -30,6 +30,19 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: 'aiaiai', title: 'VRTaiaiai', service: 'Future proof', tags: ['Branding'], home: true,
+    text: 'My graduation project at VRT Sandbox, made in 2023 to help people keep up with technology and protect themselves against the risks of AI: deepfakes, fake news, scams and privacy. I designed VRT AIAIAI, a hub within VRT NWS, and built it as a working prototype in VRT’s own CMS. It had quizzes on AI and safe browsing, ask.Roobert (a chatbot that suggests AI tools for your project) and an “AI check” to verify photos and videos. In my thesis I proposed Tim Verheyden as its face. VRT NWS, VRT management and my lecturers turned the idea down. In 2026 VRT launched its own AI Check, with Tim Verheyden explaining the answers.',
+    cover: [A + 'VRTaiaiai2.png'],
+    rows: [
+      [[A + 'VRTaiaiai2.png', 1080, 1080]],
+      [[A + 'VRTaiaiai3.png', 1920, 1080], [A + 'VRTaiaiai4.png', 1920, 1080]],
+      [[A + 'VRTaiaiai1.png', 1920, 1080], [A + 'VRTaiaiai5.png', 1080, 1080], [A + 'VRTaiaiai6.png', 1080, 1080]],
+      [[A + 'VRTaiaiai8.png', 1920, 1080]],
+      [[A + 'VRTaiaiai7.png', 1080, 1080], [A + 'VRTaiaiai11.png', 1920, 1080]],
+      [[A + 'VRTaiaiai9.png', 1080, 1080], [A + 'VRTaiaiai10.png', 1080, 1080]]
+    ]
+  },
+  {
     slug: 'celibrilife', title: 'Celibrilife', service: 'Branding / Web / Packaging', tags: ['Branding', 'Digital'], home: true,
     text: 'Identity, website, app and packaging for a brand that makes it easier to talk about the end of life.',
     cover: [A + 'celebri2.jpg'],
@@ -60,7 +73,7 @@ window.PROJECTS = [
     rows: [[[A + 'stylo1.png', 1318, 736]], [[A + 'stylo3.png', 1459, 1173]]]
   },
   {
-    slug: 'tiny-house', title: 'Tiny House', service: 'Branding / Packaging', tags: ['Branding', 'Content'], home: true,
+    slug: 'tiny-house', title: 'Tiny House', service: 'Branding / Packaging', tags: ['Branding', 'Content'],
     text: 'Logo, starter kit packaging, outdoor and online ads for an ecological way of living.',
     cover: [A + 'p4.png'],
     rows: [[[A + 'p4.png', 1728, 1240]], [[A + 'tinyhouse5.png', 1212, 1021], [A + 'tinyhouse7.png', 685, 771], [A + 'tinyhouse9.png', 1536, 1256]]]
@@ -107,6 +120,7 @@ window.PROJECTS = [
     cover: [A + 'Gijs.mp4'],
     rows: [[[A + 'Gijs.mp4', 1080, 1080]]]
   },
+
   
 ];
 
