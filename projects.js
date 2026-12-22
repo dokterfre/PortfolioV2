@@ -31,7 +31,7 @@ window.PROJECTS = [
   },
   {
     slug: 'aiaiai', title: 'VRTaiaiai', service: 'Future proof', tags: ['Branding'], home: true,
-    text: 'My graduation project at VRT Sandbox, made in 2023 to help people keep up with technology and protect themselves against the risks of AI: deepfakes, fake news, scams and privacy. I designed VRT AIAIAI, a hub within VRT NWS, and built it as a working prototype in VRT’s own CMS. It had quizzes on AI and safe browsing, ask.Roobert (a chatbot that suggests AI tools for your project) and an “AI check” to verify photos and videos. In my thesis I proposed Tim Verheyden as its face. VRT NWS, VRT management and my lecturers turned the idea down. In 2026 VRT launched its own AI Check, with Tim Verheyden in the front.',
+    text: 'My graduation project at VRT Sandbox, made in 2023 to help people keep up with technology and protect themselves against the risks of AI: deepfakes, fake news, scams and privacy. I designed VRT AIAIAI, a hub within VRT NWS, and built it as a working prototype in VRT’s own CMS. It had quizzes on AI and safe browsing, ask.Roobert (a chatbot that suggests AI tools for your project) and an “AI check” to verify photos and videos. In my thesis I proposed Tim Verheyden as its face. VRT NWS, VRT management and my lecturers turned the idea down. In 2026 VRT launched its own AI Check, with Tim Verheyden as its face.',
     cover: [A + 'VRTaiaiai2.png'],
     rows: [
       [[A + 'VRTaiaiai2.png', 1080, 1080]],
@@ -134,6 +134,6 @@ window.TRACKS = [
   { title: 'Kermis - Radio Smaf', role: 'Radio', text: 'Kermis mashup I played on my own radio station, Radio SMAF.', time: '1:11', cover: A + 'DrFre-share.jpg', src: A + 'audio/Kermis.wav' },
   { title: 'Skit 1 - Radio Smaf', role: 'Radio', text: 'A skit about medicine for Radio SMAF.', time: '0:38', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl4.wav' },
   { title: 'Skit 2 - Radio Smaf', role: 'Radio', text: 'A skit for a beer commercial for Radio SMAF.', time: '0:53', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl2.wav' },
-  { title: 'Skit 3 - Radio Smaf', role: 'Radio', text: 'A skit for the police', time: '0:50', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl3.wav' },
+  { title: 'Skit 3 - Radio Smaf', role: 'Radio', text: 'A skit for the police.', time: '0:50', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl3.wav' },
   { title: 'Skit 4 - Radio Smaf', role: 'Radio', text: 'A skit for Radio SMAF about alcohol consumption.', time: '0:44', cover: A + 'DrFre-share.jpg', src: A + 'audio/Recl1.wav' }
 ];
